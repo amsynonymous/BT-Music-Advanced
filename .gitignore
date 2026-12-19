@@ -3,6 +3,7 @@ dist/
 app/build/
 app/dist/
 *.apk
+*.idsig
 *.dex
 *.class
 
@@ -24,3 +25,4 @@ previews/
 
 # the downloadable build for the README button
 !releases/*.apk
+*.idsig

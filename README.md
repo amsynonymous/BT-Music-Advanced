@@ -15,11 +15,14 @@ Connect your phone by Bluetooth as usual, play a song, and the screen shows:
 
 ## Download
 
-[![Download APK](https://img.shields.io/badge/Download-APK%20v3.3.0-E60012?style=for-the-badge&logo=android&logoColor=white)](https://github.com/amsynonymous/BT-Music-Advanced/raw/main/releases/BT-Music.apk)
+[![Download APK](https://img.shields.io/badge/Download-APK%20v3.3.1-E60012?style=for-the-badge&logo=android&logoColor=white)](https://github.com/amsynonymous/BT-Music-Advanced/raw/main/releases/BT-Music.apk)
 
 1. Tap the button above on the car screen (or download it on a computer and copy it with a USB stick).
 2. Open the file and allow installing apps from this source if Android asks.
 3. If an older BT Music is already installed and the install fails, uninstall the old one first.
+
+Only download the app from this page. File check (SHA-256) for `BT-Music.apk` v3.3.1:
+`66488b84bb91ed5798bfe50bbc4f0d3de86c103803f478508ad4533261cabbfd`
 
 ## Screenshots
 
@@ -100,6 +103,20 @@ Version: edit `versionCode` / `versionName` in `app/apktool.yml`.
 Online cover search can use a Spotify app's Client ID and Secret, entered in **Settings → Artwork & Spotify**.
 They are stored only on the head unit. The encrypted built-in credentials of older builds were removed from this
 repository; never commit real keys.
+
+## Security and privacy
+
+- Everything stays on the head unit: no account, no tracking, no data sent anywhere except the look-ups below.
+- Internet is used only over HTTPS, to look up lyrics (LRCLIB, lyrics.ovh), covers and genre (iTunes Search API,
+  optional Spotify Web API). These services see the song title and artist being looked up.
+- **Listen to the singer** needs the microphone/audio permission to hear the head unit's own output; the sound is
+  analysed on the spot and never recorded, saved or sent.
+- Spotify keys entered in Settings are kept in the app's private storage on the head unit. On a rooted head unit
+  other apps with root could read them, so use a Spotify app created only for this.
+- App backups are switched off (`allowBackup="false"`). The only parts other apps can reach are the launcher
+  screen and a boot receiver that reacts only to boot events.
+- Release builds are signed with a private key that is not in this repository, so a modified copy cannot be
+  installed over the real app.
 
 ## Third-party data and notes
 
