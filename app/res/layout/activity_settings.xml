@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="#ff000000" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- iOS-style navigation bar -->
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="64.0dip" android:paddingStart="8.0dip">
+        <ImageButton android:id="@id/back" android:background="@drawable/ios_row" android:layout_width="56.0dip" android:layout_height="56.0dip" android:src="@drawable/ic_back" android:tint="#ff0a84ff" android:contentDescription="@android:string/cancel" />
+        <TextView android:textSize="30.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/settings" android:layout_marginStart="4.0dip" />
+    </LinearLayout>
+    <ScrollView android:layout_width="fill_parent" android:layout_height="fill_parent" android:scrollbars="none">
+        <LinearLayout android:orientation="vertical" android:paddingBottom="40.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="56.0dip" android:paddingEnd="56.0dip">
+
+            <TextView android:text="Display" android:tag="hdr:Display" style="@style/IosHeader" />
+            <LinearLayout style="@style/IosCard">
+                <TextView android:id="@id/zoomLabel" style="@style/IosRow" android:background="@null" android:minHeight="44.0dip" />
+                <SeekBar android:id="@id/zoomBar" android:layout_width="fill_parent" android:layout_height="44.0dip" android:max="10" android:progressDrawable="@drawable/ios_seek_progress" android:thumb="@drawable/ios_seek_thumb" android:splitTrack="false" android:paddingStart="30.0dip" android:paddingEnd="30.0dip" android:layout_marginBottom="6.0dip" />
+                <View style="@style/IosDivider" />
+                <TextView android:text="@string/set_theme" style="@style/IosRow" android:background="@null" android:minHeight="44.0dip" />
+                <RadioGroup android:id="@id/rgTheme" style="@style/IosSegGroup">
+                    <RadioButton android:id="@id/thDark" android:text="@string/theme_dark" style="@style/IosSeg" />
+                    <RadioButton android:id="@id/thLight" android:text="@string/theme_light" style="@style/IosSeg" />
+                    <RadioButton android:id="@id/thAuto" android:text="@string/theme_auto" style="@style/IosSeg" />
+                </RadioGroup>
+                <View style="@style/IosDivider" />
+                <TextView android:text="@string/set_wallpaper" style="@style/IosRow" android:background="@null" android:minHeight="44.0dip" />
+                <RadioGroup android:id="@id/rgWall" style="@style/IosSegGroup">
+                    <RadioButton android:id="@id/wCover" android:text="@string/wall_cover" style="@style/IosSeg" />
+                    <RadioButton android:id="@id/wClouds" android:text="@string/wall_clouds" style="@style/IosSeg" />
+                    <RadioButton android:id="@id/wGradient" android:text="@string/wall_gradient" style="@style/IosSeg" />
+                </RadioGroup>
+                <View style="@style/IosDivider" />
+                <Switch android:id="@id/swFullscreen" android:text="@string/set_fullscreen" style="@style/IosSwitch" />
+                <View style="@style/IosDivider" />
+                <Switch android:id="@id/swKeepOn" android:text="@string/set_keep_on" style="@style/IosSwitch" />
+                <View style="@style/IosDivider" />
+                <Switch android:id="@id/swTrueBlack" android:text="@string/set_true_black" style="@style/IosSwitch" />
+                <View style="@style/IosDivider" />
+                <Switch android:id="@id/swAnimChange" android:text="@string/set_anim_change" style="@style/IosSwitch" />
+                <View style="@style/IosDivider" />
+                <Switch android:id="@id/swBars" android:text="@string/set_bars" style="@style/IosSwitch" />
+            </LinearLayout>
+
+            <TextView android:text="Album art" android:tag="hdr:Album art" style="@style/IosHeader" />
+            <LinearLayout style="@style/IosCard">
+                <Switch android:id="@id/swOnlineArt" android:text="@string/set_online_art" style="@style/IosSwitch" />
+                <View style="@style/IosDivider" />
+                <Switch android:id="@id/swArtCache" android:text="@string/set_art_cache" style="@style/IosSwitch" />
+            </LinearLayout>
+            <TextView android:text="@string/set_online_art_note" style="@style/IosNote" />
+
+            <TextView android:text="@string/set_spotify" android:tag="hdr:Spotify" style="@style/IosHeader" />
+            <LinearLayout style="@style/IosCard">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="52.0dip" android:paddingEnd="8.0dip">
+                    <EditText android:id="@id/vaultPass" android:layout_width="0.0dip" android:layout_weight="1.0" android:hint="@string/vault_hint" android:inputType="textPassword" android:imeOptions="actionDone|flagNoExtractUi" style="@style/IosField" />
+                    <TextView android:textSize="17.0sp" android:textColor="#ff0a84ff" android:gravity="center" android:id="@id/vaultBtn" android:background="@drawable/ios_row" android:layout_width="wrap_content" android:layout_height="44.0dip" android:text="@string/vault_unlock" android:paddingStart="16.0dip" android:paddingEnd="16.0dip" />
+                </LinearLayout>
+                <View style="@style/IosDivider" />
+                <EditText android:id="@id/spotifyId" android:hint="@string/hint_client_id" android:inputType="textVisiblePassword" android:imeOptions="actionNext|flagNoExtractUi" style="@style/IosField" />
+                <View style="@style/IosDivider" />
+                <EditText android:id="@id/spotifySecret" android:hint="@string/hint_client_secret" android:inputType="textVisiblePassword" android:imeOptions="actionDone|flagNoExtractUi" style="@style/IosField" />
+            </LinearLayout>
+            <TextView android:id="@id/spotifyStatus" style="@style/IosNote" />
+            <TextView android:text="@string/set_spotify_note" style="@style/IosNote" />
+
+            <TextView android:text="Audio switch" android:tag="hdr:Audio switch" style="@style/IosHeader" />
+            <LinearLayout style="@style/IosCard">
+                <Switch android:id="@id/swSourceSwitch" android:text="@string/set_source_switch" style="@style/IosSwitch" />
+                <View style="@style/IosDivider" />
+                <TextView android:id="@id/rowSourceApp" style="@style/IosRow" />
+                <View style="@style/IosDivider" />
+                <TextView android:id="@id/rowSourceDelay" style="@style/IosRow" />
+            </LinearLayout>
+
+            <TextView android:text="General" android:tag="hdr:General" style="@style/IosHeader" />
+            <LinearLayout style="@style/IosCard">
+                <Switch android:id="@id/swAutoStart" android:text="@string/set_auto_start" style="@style/IosSwitch" />
+                <View style="@style/IosDivider" />
+                <RelativeLayout android:id="@id/rowAccess" android:background="@drawable/ios_row" android:layout_width="fill_parent" android:layout_height="52.0dip" android:paddingStart="16.0dip" android:paddingEnd="16.0dip">
+                    <TextView android:textSize="17.0sp" android:textColor="#ffffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/set_access" android:layout_centerVertical="true" />
+                    <TextView android:textSize="17.0sp" android:textColor="#ff8e8e93" android:id="@id/accessStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_alignParentEnd="true" />
+                </RelativeLayout>
+                <View style="@style/IosDivider" />
+                <RelativeLayout android:layout_width="fill_parent" android:layout_height="52.0dip" android:paddingStart="16.0dip" android:paddingEnd="16.0dip">
+                    <TextView android:textSize="17.0sp" android:textColor="#ffffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/set_connection" android:layout_centerVertical="true" />
+                    <TextView android:textSize="17.0sp" android:textColor="#ff8e8e93" android:id="@id/connStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_alignParentEnd="true" />
+                </RelativeLayout>
+            </LinearLayout>
+
+            <TextView android:textSize="12.0sp" android:typeface="monospace" android:textColor="#ffffffff" android:id="@id/crash" android:background="#33ff5252" android:padding="16.0dip" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dip" android:textIsSelectable="true" />
+            <TextView android:textSize="13.0sp" android:textColor="#ff8e8e93" android:id="@id/about" android:paddingTop="22.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:lineSpacingExtra="4.0dip" android:paddingStart="16.0dip" android:paddingEnd="16.0dip" />
+
+            <!-- removed features, kept only so the settings code still finds them -->
+            <LinearLayout android:visibility="gone" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                <EditText android:id="@id/cartoKey" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+                <RadioGroup android:id="@id/rgVoice" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <RadioButton android:id="@id/vOff" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                    <RadioButton android:id="@id/vEn" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                    <RadioButton android:id="@id/vMs" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                </RadioGroup>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

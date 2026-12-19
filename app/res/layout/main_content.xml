@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="horizontal" android:id="@id/root" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <FrameLayout android:id="@id/contentArea" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+        <LinearLayout android:orientation="horizontal" android:id="@id/playerRow" android:paddingTop="44.0dip" android:paddingBottom="44.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent" android:baselineAligned="false" android:paddingStart="32.0dip" android:paddingEnd="28.0dip">
+            <com.carplayer.btspotify.SquareFrameLayout android:layout_gravity="center_vertical" android:id="@id/artFrame" android:background="@drawable/bg_art" android:layout_width="wrap_content" android:layout_height="fill_parent" android:elevation="10.0dip">
+                <ImageView android:id="@id/artwork" android:layout_width="fill_parent" android:layout_height="fill_parent" android:src="@drawable/ic_music_note" android:scaleType="centerInside" android:contentDescription="@string/artwork" />
+            </com.carplayer.btspotify.SquareFrameLayout>
+            <FrameLayout android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginStart="40.0dip">
+                <ScrollView android:id="@id/infoOuter" android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="fill_parent" android:overScrollMode="never">
+                    <LinearLayout android:layout_gravity="center_vertical" android:orientation="vertical" android:id="@id/infoInner" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                            <com.carplayer.btspotify.TwoLineTitle android:textSize="36.0sp" android:textColor="@color/text_primary" android:id="@id/title" android:layout_width="0.0dip" android:layout_height="wrap_content" android:maxLines="2" android:ellipsize="end" android:layout_weight="1.0" />
+                            <com.carplayer.btspotify.EqualizerView android:id="@id/eq" android:layout_width="20.0dip" android:layout_height="20.0dip" android:layout_marginStart="14.0dip" />
+                        </LinearLayout>
+                        <TextView android:textSize="23.0sp" android:textColor="@color/text_secondary" android:ellipsize="end" android:id="@id/artist" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:maxLines="2" />
+                        <TextView android:textSize="18.0sp" android:textColor="@color/text_dim" android:ellipsize="end" android:id="@id/album" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:singleLine="true" />
+                        <TextView android:textSize="17.0sp" android:textStyle="bold" android:textColor="#ff000000" android:gravity="center" android:id="@id/grantBtn" android:background="@drawable/bg_pill" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="48.0dip" android:layout_marginTop="14.0dip" android:text="@string/grant_access" android:paddingStart="26.0dip" android:paddingEnd="26.0dip" />
+                        <ProgressBar android:id="@id/progress" android:layout_width="fill_parent" android:layout_height="5.0dip" android:layout_marginTop="30.0dip" android:max="1000" android:progressDrawable="@drawable/progress_track" style="@android:style/Widget.ProgressBar.Horizontal" />
+                        <RelativeLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip">
+                            <TextView android:textSize="15.0sp" android:textColor="@color/text_secondary" android:id="@id/elapsed" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFeatureSettings="tnum" />
+                            <TextView android:textSize="15.0sp" android:textColor="@color/text_secondary" android:id="@id/duration" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:fontFeatureSettings="tnum" />
+                        </RelativeLayout>
+                        <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="14.0dip">
+                            <ImageButton android:id="@id/btnPrev" android:src="@drawable/ic_prev" android:contentDescription="@string/previous" style="@style/ControlButton" />
+                            <com.carplayer.btspotify.PlayButton android:id="@id/btnPlay" android:background="@drawable/bg_play" android:padding="30.0dip" android:layout_width="104.0dip" android:layout_height="104.0dip" android:src="@drawable/ic_play" android:scaleType="fitCenter" android:contentDescription="@string/play" android:layout_marginStart="36.0dip" android:layout_marginEnd="36.0dip" />
+                            <ImageButton android:id="@id/btnNext" android:src="@drawable/ic_next" android:contentDescription="@string/next" style="@style/ControlButton" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </ScrollView>
+                <LinearLayout android:orientation="vertical" android:id="@id/lyricsSide" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                    <TextView android:textSize="16.0sp" android:textColor="@color/text_secondary" android:ellipsize="end" android:id="@id/sideTitle" android:layout_width="fill_parent" android:layout_height="wrap_content" android:singleLine="true" />
+                    <FrameLayout android:id="@id/lyricsPanel" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0">
+                        <com.carplayer.btspotify.LyricsScrollView android:id="@id/lyricsList" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+                        <TextView android:textSize="22.0sp" android:textColor="@color/text_primary" android:layout_gravity="center_vertical" android:id="@id/lyricsMsg" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+                    </FrameLayout>
+                    <ProgressBar android:id="@id/sProgress" android:layout_width="fill_parent" android:layout_height="4.0dip" android:layout_marginTop="36.0dip" android:max="1000" android:progressDrawable="@drawable/progress_track" style="@android:style/Widget.ProgressBar.Horizontal" />
+                    <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="84.0dip" android:layout_marginTop="6.0dip">
+                        <ImageButton android:id="@id/sPrev" android:background="@drawable/bg_control" android:padding="13.0dip" android:layout_width="56.0dip" android:layout_height="56.0dip" android:src="@drawable/ic_prev" android:scaleType="fitCenter" android:contentDescription="@string/previous" />
+                        <com.carplayer.btspotify.PlayButton android:id="@id/sPlay" android:background="@drawable/bg_play" android:padding="18.0dip" android:layout_width="64.0dip" android:layout_height="64.0dip" android:src="@drawable/ic_play" android:scaleType="fitCenter" android:contentDescription="@string/play" android:layout_marginStart="34.0dip" android:layout_marginEnd="34.0dip" />
+                        <ImageButton android:id="@id/sNext" android:background="@drawable/bg_control" android:padding="13.0dip" android:layout_width="56.0dip" android:layout_height="56.0dip" android:src="@drawable/ic_next" android:scaleType="fitCenter" android:contentDescription="@string/next" />
+                    </LinearLayout>
+                </LinearLayout>
+            </FrameLayout>
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:id="@id/dashView" android:paddingTop="26.0dip" android:paddingBottom="16.0dip" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent" android:baselineAligned="false" android:paddingStart="32.0dip" android:paddingEnd="24.0dip">
+            <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.05">
+                <ImageView android:id="@id/dCover" android:background="@drawable/bg_art" android:layout_width="fill_parent" android:layout_height="0.0dip" android:src="@drawable/ic_music_note" android:scaleType="centerInside" android:layout_weight="1.0" android:contentDescription="@string/artwork" />
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="14.0dip">
+                    <TextView android:textSize="28.0sp" android:textColor="@color/text_primary" android:ellipsize="end" android:id="@id/dTitle" android:layout_width="0.0dip" android:layout_height="wrap_content" android:singleLine="true" android:layout_weight="1.0" />
+                    <com.carplayer.btspotify.EqualizerView android:id="@id/dEq" android:layout_width="18.0dip" android:layout_height="18.0dip" android:layout_marginStart="12.0dip" />
+                </LinearLayout>
+                <TextView android:textSize="19.0sp" android:textColor="@color/text_secondary" android:ellipsize="end" android:id="@id/dArtist" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:singleLine="true" />
+                <ProgressBar android:id="@id/dProgress" android:layout_width="fill_parent" android:layout_height="4.0dip" android:layout_marginTop="12.0dip" android:max="1000" android:progressDrawable="@drawable/progress_track" style="@android:style/Widget.ProgressBar.Horizontal" />
+                <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="74.0dip">
+                    <ImageButton android:id="@id/dPrev" android:background="@drawable/bg_control" android:padding="14.0dip" android:layout_width="56.0dip" android:layout_height="56.0dip" android:src="@drawable/ic_prev" android:scaleType="fitCenter" android:contentDescription="@string/previous" />
+                    <com.carplayer.btspotify.PlayButton android:id="@id/dPlay" android:background="@drawable/bg_play" android:padding="15.0dip" android:layout_width="60.0dip" android:layout_height="60.0dip" android:src="@drawable/ic_play" android:scaleType="fitCenter" android:contentDescription="@string/play" android:layout_marginStart="34.0dip" android:layout_marginEnd="34.0dip" />
+                    <ImageButton android:id="@id/dNext" android:background="@drawable/bg_control" android:padding="14.0dip" android:layout_width="56.0dip" android:layout_height="56.0dip" android:src="@drawable/ic_next" android:scaleType="fitCenter" android:contentDescription="@string/next" />
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginStart="36.0dip">
+                <TextClock android:textSize="100.0sp" android:textColor="@color/text_primary" android:id="@id/dClock" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:format12Hour="h:mm" android:format24Hour="HH:mm" />
+                <TextClock android:textSize="22.0sp" android:textColor="@color/text_secondary" android:id="@id/dDate" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:format12Hour="EEEE, d MMMM" android:format24Hour="EEEE, d MMMM" />
+                <View android:id="@id/dDivider" android:background="#40ffffff" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_marginTop="26.0dip" android:layout_marginBottom="22.0dip" />
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <ImageView android:id="@id/dBtIcon" android:layout_width="30.0dip" android:layout_height="30.0dip" android:src="@drawable/ic_bluetooth" android:importantForAccessibility="no" />
+                    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginStart="14.0dip">
+                        <TextView android:textSize="22.0sp" android:textColor="@color/text_primary" android:ellipsize="end" android:id="@id/dBtName" android:layout_width="fill_parent" android:layout_height="wrap_content" android:singleLine="true" />
+                        <TextView android:textSize="16.0sp" android:textColor="@color/text_dim" android:ellipsize="end" android:id="@id/dBtState" android:layout_width="fill_parent" android:layout_height="wrap_content" android:singleLine="true" />
+                    </LinearLayout>
+                </LinearLayout>
+                <TextView android:textSize="13.0sp" android:textColor="@color/text_dim" android:id="@id/dLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="28.0dip" android:text="@string/next_lyric" android:letterSpacing="0.1" />
+                <TextView android:textSize="19.0sp" android:textColor="@color/text_secondary" android:ellipsize="end" android:id="@id/dNextLyric" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:maxLines="2" />
+            </LinearLayout>
+        </LinearLayout>
+        <FrameLayout android:id="@id/navView" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <com.carplayer.btspotify.NavMapView android:id="@id/navMap" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+            <LinearLayout android:layout_gravity="start|bottom|center" android:orientation="vertical" android:id="@id/navSheet" android:background="@drawable/bg_card_dark" android:padding="16.0dip" android:layout_width="420.0dip" android:layout_height="wrap_content" android:layout_margin="16.0dip" android:elevation="8.0dip">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/navSearchBar" android:background="@drawable/bg_field_dark" android:layout_width="fill_parent" android:layout_height="52.0dip">
+                    <ImageButton android:id="@id/navSearchGo" android:background="@drawable/bg_control" android:padding="12.0dip" android:layout_width="48.0dip" android:layout_height="48.0dip" android:src="@drawable/ic_search" android:scaleType="fitCenter" android:contentDescription="@string/nav_search_hint" />
+                    <EditText android:textSize="19.0sp" android:textColor="@color/text_primary" android:textColorHint="#99a0a4b0" android:id="@id/navQuery" android:background="@null" android:layout_width="0.0dip" android:layout_height="fill_parent" android:hint="@string/nav_search_hint" android:singleLine="true" android:layout_weight="1.0" android:inputType="text" android:imeOptions="actionSearch|flagNoExtractUi" />
+                    <ImageButton android:id="@id/navClear" android:background="@drawable/bg_control" android:padding="12.0dip" android:layout_width="44.0dip" android:layout_height="44.0dip" android:src="@drawable/ic_close" android:scaleType="fitCenter" android:contentDescription="@android:string/cancel" />
+                </LinearLayout>
+                <LinearLayout android:orientation="vertical" android:id="@id/navFavBlock" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <TextView android:textSize="16.0sp" android:textColor="@color/text_primary" android:id="@id/navFavTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="14.0dip" android:text="@string/nav_favourites" />
+                    <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip">
+                        <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/navFavHome" android:layout_width="78.0dip" android:layout_height="wrap_content">
+                            <ImageView android:background="@drawable/bg_fav_blue" android:layout_width="56.0dip" android:layout_height="56.0dip" android:src="@drawable/ic_home" android:scaleType="center" android:importantForAccessibility="no" />
+                            <TextView android:textSize="15.0sp" android:textColor="@color/text_primary" android:id="@id/navFavHomeName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:text="@string/nav_home" android:singleLine="true" />
+                            <TextView android:textSize="13.0sp" android:textColor="#ffa0a4b0" android:id="@id/navFavHomeSub" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" />
+                        </LinearLayout>
+                        <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/navFavWork" android:layout_width="78.0dip" android:layout_height="wrap_content">
+                            <ImageView android:background="@drawable/bg_fav_gray" android:layout_width="56.0dip" android:layout_height="56.0dip" android:src="@drawable/ic_work" android:scaleType="center" android:importantForAccessibility="no" />
+                            <TextView android:textSize="15.0sp" android:textColor="@color/text_primary" android:id="@id/navFavWorkName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:text="@string/nav_work" android:singleLine="true" />
+                            <TextView android:textSize="13.0sp" android:textColor="#ffa0a4b0" android:id="@id/navFavWorkSub" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" />
+                        </LinearLayout>
+                        <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/navFavPetrol" android:layout_width="78.0dip" android:layout_height="wrap_content">
+                            <ImageView android:background="@drawable/bg_fav_orange" android:layout_width="56.0dip" android:layout_height="56.0dip" android:src="@drawable/ic_fuel" android:scaleType="center" android:importantForAccessibility="no" />
+                            <TextView android:textSize="15.0sp" android:textColor="@color/text_primary" android:id="@id/navFavPetrolName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:text="@string/nav_petrol" android:singleLine="true" />
+                            <TextView android:textSize="13.0sp" android:textColor="#ffa0a4b0" android:id="@id/navFavPetrolSub" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" />
+                        </LinearLayout>
+                        <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/navFavAdd" android:layout_width="78.0dip" android:layout_height="wrap_content">
+                            <ImageView android:background="@drawable/bg_fav_silver" android:layout_width="56.0dip" android:layout_height="56.0dip" android:src="@drawable/ic_plus" android:scaleType="center" android:importantForAccessibility="no" />
+                            <TextView android:textSize="15.0sp" android:textColor="@color/text_primary" android:id="@id/navFavAddName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:text="@string/nav_add" android:singleLine="true" />
+                            <TextView android:textSize="13.0sp" android:textColor="#ffa0a4b0" android:id="@id/navFavAddSub" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/navRecentRow" android:background="@drawable/bg_row" android:layout_width="fill_parent" android:layout_height="40.0dip" android:layout_marginTop="8.0dip">
+                        <TextView android:textSize="16.0sp" android:textColor="@color/text_primary" android:id="@id/navRecentTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/nav_recent" />
+                        <TextView android:textSize="15.0sp" android:textColor="#ffa0a4b0" android:ellipsize="end" android:id="@id/navRecent" android:layout_width="0.0dip" android:layout_height="wrap_content" android:singleLine="true" android:layout_weight="1.0" android:layout_marginStart="14.0dip" />
+                    </LinearLayout>
+                </LinearLayout>
+                <ScrollView android:id="@id/navResults" android:visibility="gone" android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="380.0dip" android:layout_marginTop="10.0dip">
+                    <LinearLayout android:orientation="vertical" android:id="@id/navResultList" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+                </ScrollView>
+            </LinearLayout>
+            <LinearLayout android:layout_gravity="start|bottom|center" android:orientation="vertical" android:id="@id/navPreview" android:background="@drawable/bg_card_dark" android:padding="18.0dip" android:visibility="gone" android:layout_width="460.0dip" android:layout_height="wrap_content" android:layout_margin="16.0dip" android:elevation="8.0dip">
+                <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                        <TextView android:textSize="25.0sp" android:textColor="@color/text_primary" android:ellipsize="end" android:id="@id/navDestName" android:layout_width="fill_parent" android:layout_height="wrap_content" android:singleLine="true" />
+                        <TextView android:textSize="15.0sp" android:textColor="#ffa0a4b0" android:ellipsize="end" android:id="@id/navDestDetail" android:layout_width="fill_parent" android:layout_height="wrap_content" android:singleLine="true" />
+                    </LinearLayout>
+                    <ImageButton android:id="@id/navPreviewClose" android:background="@drawable/bg_control" android:padding="11.0dip" android:layout_width="44.0dip" android:layout_height="44.0dip" android:src="@drawable/ic_close" android:scaleType="fitCenter" android:contentDescription="@android:string/cancel" />
+                </LinearLayout>
+                <LinearLayout android:orientation="vertical" android:id="@id/navRouteList" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dip" />
+                <TextView android:textSize="22.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/navGo" android:background="@drawable/bg_pill_blue" android:layout_width="fill_parent" android:layout_height="54.0dip" android:layout_marginTop="6.0dip" android:text="@string/nav_go" />
+                <TextView android:textSize="13.0sp" android:textColor="#ffa0a4b0" android:id="@id/navNoTraffic" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:text="@string/nav_no_traffic" />
+            </LinearLayout>
+            <LinearLayout android:gravity="center_vertical" android:layout_gravity="top" android:orientation="horizontal" android:id="@id/navTurnCard" android:background="@drawable/bg_card_dark" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="118.0dip" android:layout_margin="16.0dip" android:paddingStart="18.0dip" android:paddingEnd="22.0dip" android:elevation="8.0dip">
+                <com.carplayer.btspotify.TurnArrowView android:id="@id/navArrow" android:layout_width="80.0dip" android:layout_height="80.0dip" />
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="18.0dip">
+                    <TextView android:textSize="44.0sp" android:textColor="@color/text_primary" android:id="@id/navTurnDist" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" />
+                    <TextView android:textSize="16.0sp" android:textColor="#ffc8ccd6" android:ellipsize="end" android:id="@id/navTurnText" android:layout_width="fill_parent" android:layout_height="wrap_content" android:singleLine="true" />
+                    <TextView android:textSize="25.0sp" android:textColor="@color/text_primary" android:ellipsize="end" android:id="@id/navTurnRoad" android:layout_width="fill_parent" android:layout_height="wrap_content" android:singleLine="true" />
+                </LinearLayout>
+                <View android:id="@id/navThenDivider" android:background="#33ffffff" android:layout_width="1.0dip" android:layout_height="70.0dip" android:layout_marginStart="12.0dip" android:layout_marginEnd="18.0dip" />
+                <LinearLayout android:orientation="vertical" android:id="@id/navThenBox" android:layout_width="230.0dip" android:layout_height="wrap_content">
+                    <TextView android:textSize="15.0sp" android:textColor="#ffa0a4b0" android:id="@id/navThenLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/nav_then_label" />
+                    <TextView android:textSize="18.0sp" android:textColor="#ffe0e2e8" android:ellipsize="end" android:id="@id/navThen" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:maxLines="2" />
+                </LinearLayout>
+            </LinearLayout>
+            <ImageButton android:layout_gravity="end|center|top" android:id="@id/navCompass" android:background="@drawable/bg_round_dark" android:layout_width="52.0dip" android:layout_height="52.0dip" android:layout_marginTop="16.0dip" android:src="@drawable/ic_compass" android:contentDescription="@string/nav_north" android:layout_marginEnd="16.0dip" android:elevation="6.0dip" />
+            <TextView android:textSize="17.0sp" android:textStyle="bold" android:textColor="@color/text_primary" android:gravity="center" android:layout_gravity="end|center|top" android:id="@id/nav3d" android:background="@drawable/bg_round_dark" android:layout_width="52.0dip" android:layout_height="52.0dip" android:layout_marginTop="78.0dip" android:text="3D" android:layout_marginEnd="16.0dip" android:elevation="6.0dip" />
+            <LinearLayout android:layout_gravity="end|center" android:orientation="vertical" android:id="@id/navZoomCol" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="40.0dip" android:layout_marginEnd="16.0dip">
+                <ImageButton android:id="@id/navZoomIn" android:background="@drawable/bg_round_dark" android:layout_width="52.0dip" android:layout_height="52.0dip" android:src="@drawable/ic_plus" android:contentDescription="@string/zoom_in" android:elevation="6.0dip" />
+                <ImageButton android:id="@id/navZoomOut" android:background="@drawable/bg_round_dark" android:layout_width="52.0dip" android:layout_height="52.0dip" android:layout_marginTop="10.0dip" android:src="@drawable/ic_minus" android:contentDescription="@string/zoom_out" android:elevation="6.0dip" />
+            </LinearLayout>
+            <ImageButton android:layout_gravity="end|bottom|center" android:id="@id/navRecenter" android:background="@drawable/bg_round_dark" android:layout_width="52.0dip" android:layout_height="52.0dip" android:layout_marginBottom="108.0dip" android:src="@drawable/ic_locate" android:contentDescription="@string/recenter" android:layout_marginEnd="16.0dip" android:elevation="6.0dip" />
+            <LinearLayout android:layout_gravity="start|center|top" android:orientation="vertical" android:id="@id/navStatus" android:background="@drawable/bg_card_dark" android:paddingTop="10.0dip" android:paddingBottom="10.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="16.0dip" android:paddingStart="18.0dip" android:paddingEnd="18.0dip" android:elevation="6.0dip">
+                <TextView android:textSize="28.0sp" android:textColor="@color/text_primary" android:id="@id/navSpeed" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" />
+                <TextView android:textSize="14.0sp" android:textColor="#ffa0a4b0" android:id="@id/navGps" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" />
+            </LinearLayout>
+            <LinearLayout android:gravity="center" android:layout_gravity="end|bottom|center" android:orientation="vertical" android:id="@id/navSpeedBubble" android:background="@drawable/bg_round_dark" android:visibility="gone" android:layout_width="78.0dip" android:layout_height="78.0dip" android:layout_marginBottom="108.0dip" android:layout_marginEnd="16.0dip" android:elevation="6.0dip">
+                <TextView android:textSize="26.0sp" android:textColor="@color/text_primary" android:id="@id/navBubbleSpeed" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" />
+                <TextView android:textSize="12.0sp" android:textColor="#ffa0a4b0" android:id="@id/navBubbleUnit" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="km/h" />
+            </LinearLayout>
+            <LinearLayout android:gravity="center_vertical" android:layout_gravity="start|bottom|center" android:orientation="horizontal" android:id="@id/navGuideBar" android:background="@drawable/bg_card_dark" android:visibility="gone" android:layout_width="480.0dip" android:layout_height="80.0dip" android:layout_margin="16.0dip" android:paddingStart="24.0dip" android:paddingEnd="14.0dip" android:elevation="8.0dip">
+                <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                    <TextView android:textSize="28.0sp" android:textColor="@color/text_primary" android:id="@id/navEta" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                    <TextView android:textSize="14.0sp" android:textColor="#ffa0a4b0" android:id="@id/navEtaLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/nav_arrival_small" />
+                </LinearLayout>
+                <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="30.0dip">
+                    <TextView android:textSize="28.0sp" android:textColor="@color/text_primary" android:id="@id/navRemain" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                    <TextView android:textSize="14.0sp" android:textColor="#ffa0a4b0" android:id="@id/navRemainUnit" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/nav_min" />
+                </LinearLayout>
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="30.0dip">
+                    <TextView android:textSize="28.0sp" android:textColor="@color/text_primary" android:id="@id/navRemainKm" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                    <TextView android:textSize="14.0sp" android:textColor="#ffa0a4b0" android:id="@id/navKmUnit" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/nav_km" />
+                </LinearLayout>
+                <TextView android:textSize="19.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:gravity="center" android:id="@id/navEnd" android:background="@drawable/bg_pill_red" android:layout_width="96.0dip" android:layout_height="48.0dip" android:text="@string/nav_end" />
+            </LinearLayout>
+            <LinearLayout android:gravity="center_vertical" android:layout_gravity="end|bottom|center" android:orientation="horizontal" android:id="@id/navPlayer" android:background="@drawable/bg_card_dark" android:layout_width="330.0dip" android:layout_height="80.0dip" android:layout_margin="16.0dip" android:paddingStart="10.0dip" android:paddingEnd="8.0dip" android:elevation="8.0dip">
+                <ImageView android:id="@id/navCover" android:background="@drawable/bg_art" android:layout_width="58.0dip" android:layout_height="58.0dip" android:src="@drawable/ic_music_note" android:scaleType="centerInside" android:contentDescription="@string/artwork" />
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="12.0dip">
+                    <TextView android:textSize="18.0sp" android:textColor="@color/text_primary" android:ellipsize="end" android:id="@id/navTitle" android:layout_width="fill_parent" android:layout_height="wrap_content" android:singleLine="true" />
+                    <TextView android:textSize="14.0sp" android:textColor="#ffa0a4b0" android:ellipsize="end" android:id="@id/navArtist" android:layout_width="fill_parent" android:layout_height="wrap_content" android:singleLine="true" />
+                </LinearLayout>
+                <ImageButton android:id="@id/navPlay" android:background="@drawable/bg_control" android:padding="12.0dip" android:layout_width="52.0dip" android:layout_height="52.0dip" android:src="@drawable/ic_play" android:scaleType="fitCenter" android:contentDescription="@string/play" />
+            </LinearLayout>
+            <LinearLayout android:gravity="center_horizontal" android:layout_gravity="center" android:orientation="vertical" android:id="@id/navMsgBox" android:background="@drawable/bg_card_dark" android:padding="24.0dip" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:elevation="10.0dip">
+                <TextView android:textSize="19.0sp" android:textColor="@color/text_primary" android:gravity="center" android:id="@id/navMsg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxWidth="420.0dip" />
+                <TextView android:textSize="17.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:gravity="center" android:id="@id/navMsgBtn" android:background="@drawable/bg_pill_blue" android:layout_width="wrap_content" android:layout_height="48.0dip" android:layout_marginTop="16.0dip" android:paddingStart="26.0dip" android:paddingEnd="26.0dip" />
+            </LinearLayout>
+        </FrameLayout>
+    </FrameLayout>
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/dock" android:background="@drawable/bg_dock" android:paddingTop="14.0dip" android:paddingBottom="8.0dip" android:layout_width="80.0dip" android:layout_height="fill_parent" android:layout_marginTop="12.0dip" android:layout_marginBottom="12.0dip" android:layout_marginEnd="12.0dip">
+        <TextClock android:textSize="19.0sp" android:textColor="@color/text_primary" android:id="@id/clock" android:layout_width="wrap_content" android:layout_height="wrap_content" android:format12Hour="h:mm" android:format24Hour="HH:mm" />
+        <ImageView android:visibility="gone" android:id="@id/btIcon" android:layout_width="20.0dip" android:layout_height="20.0dip" android:layout_marginTop="6.0dip" android:src="@drawable/ic_bluetooth" android:importantForAccessibility="no" />
+        <TextView android:id="@id/btText" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <com.carplayer.btspotify.DockTile android:id="@id/musicBtn" android:src="@drawable/dock_tile_music" android:contentDescription="@string/music" android:background="@null" android:padding="2.0dip" android:layout_width="58.0dip" android:layout_height="58.0dip" android:layout_marginTop="12.0dip" android:scaleType="fitCenter" />
+        <ImageButton android:visibility="gone" android:id="@id/navBtn" android:src="@drawable/ic_nav" android:contentDescription="@string/nav" style="@style/DockButton" />
+        <com.carplayer.btspotify.DockTile android:id="@id/lyricsBtn" android:src="@drawable/dock_tile_lyrics" android:contentDescription="@string/lyrics" android:background="@null" android:padding="2.0dip" android:layout_width="58.0dip" android:layout_height="58.0dip" android:layout_marginTop="12.0dip" android:scaleType="fitCenter" />
+        <ImageButton android:visibility="gone" android:id="@id/dashBtn" android:src="@drawable/ic_dashboard" android:contentDescription="@string/dashboard" style="@style/DockButton" />
+        <com.carplayer.btspotify.DockTile android:id="@id/clockBtn" android:src="@drawable/dock_tile_clock" android:contentDescription="@string/clock_mode" android:background="@null" android:padding="2.0dip" android:layout_width="58.0dip" android:layout_height="58.0dip" android:layout_marginTop="12.0dip" android:scaleType="fitCenter" />
+        <com.carplayer.btspotify.DockTile android:id="@id/nightBtn" android:src="@drawable/dock_tile_night" android:contentDescription="@string/night_mode" android:background="@null" android:padding="2.0dip" android:layout_width="58.0dip" android:layout_height="58.0dip" android:layout_marginTop="12.0dip" android:scaleType="fitCenter" />
+        <Space android:layout_width="1.0dip" android:layout_height="0.0dip" android:layout_weight="1.0" />
+        <ImageButton android:id="@id/settingsBtn" android:src="@drawable/ic_settings" android:contentDescription="@string/settings" style="@style/DockButton" />
+    </LinearLayout>
+</LinearLayout>

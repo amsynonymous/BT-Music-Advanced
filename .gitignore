@@ -1,0 +1,23 @@
+# build output
+dist/
+app/build/
+app/dist/
+*.apk
+*.dex
+*.class
+
+# signing keys and secrets: never commit
+*.keystore
+*.jks
+keystore/
+*.p12
+local.properties
+.env
+
+# previews, media, editor files
+previews/
+*.mp4
+*.mov
+.DS_Store
+.idea/
+.vscode/
