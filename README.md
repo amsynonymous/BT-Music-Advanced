@@ -13,6 +13,14 @@ Connect your phone by Bluetooth as usual, play a song, and the screen shows:
 **Status:** 🧪 Still being tested. Some features may not work on every car screen.
 **Works on:** car screens running Android 7.0 or newer (tested on Android 8.1).
 
+## Download
+
+[![Download APK](https://img.shields.io/badge/Download-APK%20v3.3.0-E60012?style=for-the-badge&logo=android&logoColor=white)](https://github.com/amsynonymous/BT-Music-Advanced/raw/main/releases/BT-Music.apk)
+
+1. Tap the button above on the car screen (or download it on a computer and copy it with a USB stick).
+2. Open the file and allow installing apps from this source if Android asks.
+3. If an older BT Music is already installed and the install fails, uninstall the old one first.
+
 ## Screenshots
 
 > These are design previews (mockups) with a placeholder song and cover, not photos of a real screen.

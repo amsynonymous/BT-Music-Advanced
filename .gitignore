@@ -21,3 +21,6 @@ previews/
 .DS_Store
 .idea/
 .vscode/
+
+# the downloadable build for the README button
+!releases/*.apk
