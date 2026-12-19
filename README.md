@@ -1,5 +1,38 @@
 # BT Music
 
+## What is this?
+
+BT Music turns the touch screen in your car into a music display.
+Connect your phone by Bluetooth as usual, play a song, and the screen shows:
+
+- 🎵 the song name, singer and album cover
+- 🎤 the lyrics, lighting up word by word as the singer sings
+- 🔊 sound settings like bass and equalizer
+- 🕒 a big clock with a starry night background
+
+**Status:** 🧪 Still being tested. Some features may not work on every car screen.
+**Works on:** car screens running Android 7.0 or newer (tested on Android 8.1).
+
+## Screenshots
+
+> These are design previews (mockups) with a placeholder song and cover, not photos of a real screen.
+
+| Now playing | Lyrics |
+|---|---|
+| ![Now playing](docs/screenshots/now-playing.png) | ![Lyrics](docs/screenshots/lyrics.png) |
+
+| Clock mode | Settings |
+|---|---|
+| ![Clock mode](docs/screenshots/clock.png) | ![Settings](docs/screenshots/settings.png) |
+
+<details>
+<summary>Sound settings</summary>
+
+![Sound settings](docs/screenshots/sound.png)
+</details>
+
+## Technical details
+
 A now-playing screen for Android car head units (built and tested for an Autochips AC8227L unit, Android 8.1, 1024×600).
 It shows what the phone is playing over the head unit's existing Bluetooth connection: no second pairing, no Wi-Fi.
 
